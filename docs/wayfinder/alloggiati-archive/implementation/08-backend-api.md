@@ -1,8 +1,8 @@
 # 08 - Implement backend API and metadata store
 
 Type: task
-Status: planned
-Blocked by: 07
+Status: in_progress
+Blocked by: 07 ready at master commit 6d492d6
 Repository: cron-alloggiati-web-backend
 
 ## Scope

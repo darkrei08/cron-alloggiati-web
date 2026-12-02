@@ -1,8 +1,8 @@
 # 09 - Implement worker, official SOAP adapter and archive
 
 Type: task
-Status: planned
-Blocked by: 07
+Status: in_progress
+Blocked by: 07 ready at master commit 6d492d6
 Repository: cron-alloggiati-web-worker
 
 ## Scope

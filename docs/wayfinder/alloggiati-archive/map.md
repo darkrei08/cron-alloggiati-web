@@ -51,4 +51,5 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - [Implementation graph](implementation/README.md): six-repository implementation graph is defined and refined with contract/security controls.
 - [06 - Repository topology and module stacks](implementation/06-repository-topology-and-stacks.md): resolved by the operator; six repositories reference pinned master contracts.
 - [07 - Master contracts](implementation/07-master-contracts.md): ready; OpenAPI 3.1, JSON Schemas and six synthetic SOAP fixtures validate locally.
-- Next after 07: backend and worker can proceed in parallel against the pinned contract; frontend and CLI wait for the first backend API revision.
+- Backend ticket 08 and worker ticket 09 are in progress in separate repositories against master contract commit `6d492d6`.
+- Frontend and CLI remain blocked on the first backend API revision; infra remains blocked on the child runtime slices.
