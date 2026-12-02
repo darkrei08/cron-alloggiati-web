@@ -23,9 +23,9 @@ Add versioned `contracts/` artifacts to the master repository: OpenAPI 3.1 docum
 
 - Repository and owner: `cron-alloggiati-web` master documentation repository.
 - Branch: `dev`.
-- Local commit: pending at the time of this handoff; remote push follows local verification.
-- Remote push/PR: deferred until the local commit passes the repository gate.
+- Local commit: `bf55f97` (`feat: publish archive contracts and synthetic fixtures`).
+- Remote push/PR: pushed to `origin/dev`; no PR opened.
 - Changed paths: `contracts/openapi.json`, `contracts/schemas/`, `contracts/fixtures/`, `contracts/errors.md`, `contracts/validate.py`, this ticket and the implementation research note.
 - Checks: PASS `python3 contracts/validate.py`; PASS `python3 -m json.tool contracts/openapi.json`; PASS `python3 -m json.tool contracts/schemas/job-state.schema.json`; PASS `python3 -m json.tool contracts/schemas/archive-manifest.schema.json`; PASS `git diff --check`.
 - Application tests: NOT RUN; no runtime module was changed.
-- Next action: commit the contract slice, publish it on `dev`, then unblock backend and worker tickets.
+- Next action: unblock backend and worker tickets against master commit `bf55f97`.
