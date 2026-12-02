@@ -26,6 +26,9 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - Test Neo autorizzato completato: elenco ricevute e due download PDF verificati; nessun contenuto è stato aperto o copiato e nessun bypass è stato tentato.
 - Manuali ufficiali revisionati: matrice 16x4, limite ricevute 30 giorni, Web Service `GenerateToken`/`Ricevuta`/`Tabella`, e supporto a più appartamenti per utenze abilitate.
 - Contratto MVP chiuso nel ticket [04 - Confine MVP di archivio e operatività professionale](issues/04-mvp-archive-contract.md): profili multi-struttura/appartamento, PDF+manifest+hash, PostgreSQL, ZIP export, GUI/CLI/scheduler, Redis sessioni/realtime, backup cifrato, retention minima 5 anni, job idempotenti/resumable, AGPLv3 e vector search opt-in.
+- Miglioramento implementativo: OpenAPI 3.1 + JSON Schema 2020-12 per il contratto statico, fixture di interazione e contract test provider/consumer prima dell'integrazione.
+- Miglioramento implementativo: il worker SOAP deve rifiutare DTD/entity/external references, non abilitare `xml_huge_tree`, usare TLS verificato, timeout e limiti di risposta, e non registrare XML grezzo.
+- Miglioramento implementativo: backend distingue prevenzione del doppio dispatch da esecuzione concorrente (`ShouldBeUnique` vs `WithoutOverlapping`), mantenendo PostgreSQL come autorità durevole.
 
 ## Not yet specified
 
@@ -45,6 +48,7 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 
 ## Frontier
 
-- [Implementation graph](implementation/README.md): six-repository implementation graph is defined.
+- [Implementation graph](implementation/README.md): six-repository implementation graph is defined and refined with contract/security controls.
 - [06 - Repository topology and module stacks](implementation/06-repository-topology-and-stacks.md): resolved by the operator; six repositories reference pinned master contracts.
-- Next executable ticket: [07 - Master contracts](implementation/07-master-contracts.md).
+- [07 - Master contracts](implementation/07-master-contracts.md): ready; OpenAPI 3.1, JSON Schemas and six synthetic SOAP fixtures validate locally.
+- Next after 07: backend and worker can proceed in parallel against the pinned contract; frontend and CLI wait for the first backend API revision.

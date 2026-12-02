@@ -1,6 +1,6 @@
 # Alloggiati Archive MVP Specification
 
-Status: implementation contract v0
+Status: implementation contract v1
 
 ## Goal
 
@@ -52,6 +52,14 @@ The master repository contains no runtime code. It owns the normative specificat
 
 The stacks are separate, but the service contract is shared and versioned in the master repository.
 
+## Contract and security baseline
+
+- OpenAPI 3.1 with JSON Schema 2020-12 is the normative broad API contract.
+- Interaction fixtures and consumer/provider contract tests complement the static schema; neither side may silently widen the contract.
+- SOAP XML parsing must reject DTDs, entities and external references. The worker must not enable huge-tree parser bypasses or log raw SOAP bodies.
+- All portal requests use TLS verification, bounded connect/read timeouts, response-size limits and safe error mapping.
+- Backend duplicate dispatch and execution overlap are separate concerns: use unique-job semantics for the former and explicit lock middleware for the latter.
+
 ## Runtime
 
 Docker Compose contains:
@@ -63,7 +71,7 @@ Docker Compose contains:
 - Redis for local sessions and realtime events;
 - mounted archive and encrypted-backup directories.
 
-The exact application stack is a blocking decision ticket. The chosen stack must expose the same GUI, CLI and worker contracts without adding a second application core.
+The selected stack must expose the same GUI, CLI and worker contracts without adding a second application core. Ticket 06 resolved the repository topology and module stacks; ticket 07 now publishes the machine-readable contract before runtime implementation.
 
 ## Archive contract
 
@@ -101,6 +109,7 @@ The GUI and CLI invoke one shared job engine. The scheduler can be configured fr
 - skips an already verified artifact;
 - records `pending`, `running`, `succeeded`, `skipped` or `permanent_failure` state;
 - retries transient failures with bounded backoff;
+- prevents duplicate dispatch and concurrent execution as separate controls;
 - exposes permanent failures and resumes from the last unfinished item;
 - never sends or modifies guest records.
 
@@ -152,7 +161,8 @@ Before a ticket is READY:
 5. the official 30-day boundary is tested;
 6. GUI and CLI exercise the same job engine;
 7. Docker Compose config and health checks pass;
-8. BrowserOS evidence, when used, is redacted and stays outside the repository.
+8. OpenAPI/JSON Schema and synthetic SOAP fixtures validate;
+9. BrowserOS evidence, when used, is redacted and stays outside the repository.
 
 ## Out of scope
 

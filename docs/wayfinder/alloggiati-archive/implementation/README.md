@@ -4,8 +4,8 @@ The current repository is the master documentation/control repository. Runtime m
 
 ## Planned order
 
-1. `06-repository-topology-and-stacks.md` - resolve the six-repository architecture
-2. `07-master-contracts.md` - publish OpenAPI, job schemas and synthetic fixtures from the master repo
+1. `06-repository-topology-and-stacks.md` - resolved six-repository architecture
+2. `07-master-contracts.md` - READY: OpenAPI 3.1, JSON Schemas and synthetic fixtures are implemented and validated in the master repo
 3. `08-backend-api.md` - implement Laravel API, PostgreSQL schema, profiles, job state and audit
 4. `09-worker-portal-archive.md` - implement Python worker, official SOAP adapter, vault, archive and backup
 5. `10-frontend-gui.md` - implement Vue local GUI against the pinned backend contract
@@ -23,4 +23,4 @@ The current repository is the master documentation/control repository. Runtime m
 - `13` depends on `09` and explicit threat-model approval.
 - `14` depends on `12` and all enabled modules.
 
-One ticket owns one repository and one bounded responsibility. No ticket may add cloud hosting, historical bypasses or guest-data logging.
+One ticket owns one repository and one bounded responsibility. Contract and security improvements are recorded in [implementation-improvements.md](../research/implementation-improvements.md). No ticket may add cloud hosting, historical bypasses or guest-data logging.
