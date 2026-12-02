@@ -1,0 +1,20 @@
+[submodule "backend"]
+	path = backend
+	url = https://github.com/darkrei08/cron-alloggiati-web-backend.git
+	branch = dev
+[submodule "worker"]
+	path = worker
+	url = https://github.com/darkrei08/cron-alloggiati-web-worker.git
+	branch = dev
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/darkrei08/cron-alloggiati-web-frontend.git
+	branch = dev
+[submodule "cli"]
+	path = cli
+	url = https://github.com/darkrei08/cron-alloggiati-web-cli.git
+	branch = dev
+[submodule "infra"]
+	path = infra
+	url = https://github.com/darkrei08/cron-alloggiati-web-infra.git
+	branch = dev

@@ -1,0 +1,26 @@
+# Implementation ticket graph
+
+The current repository is the master documentation/control repository. Runtime modules are separate repositories and consume pinned revisions of `master/contracts/`.
+
+## Planned order
+
+1. `06-repository-topology-and-stacks.md` - resolve the six-repository architecture
+2. `07-master-contracts.md` - publish OpenAPI, job schemas and synthetic fixtures from the master repo
+3. `08-backend-api.md` - implement Laravel API, PostgreSQL schema, profiles, job state and audit
+4. `09-worker-portal-archive.md` - implement Python worker, official SOAP adapter, vault, archive and backup
+5. `10-frontend-gui.md` - implement Vue local GUI against the pinned backend contract
+6. `11-cli.md` - implement Typer CLI against the pinned backend contract
+7. `12-infra-compose.md` - compose the separate repositories for local operation
+8. `13-vector-search.md` - optional isolated vector indexing, disabled by default
+9. `14-cross-platform-acceptance.md` - validate Docker Compose and entrypoints across claimed platforms
+
+## Dependency graph
+
+- `07` depends on `06`.
+- `08` and `09` depend on `07` and may proceed in parallel after the contract is accepted.
+- `10` and `11` depend on `07` and the backend API contract; they may proceed in parallel after `08` publishes an API revision.
+- `12` depends on `08`, `09`, `10` and `11`.
+- `13` depends on `09` and explicit threat-model approval.
+- `14` depends on `12` and all enabled modules.
+
+One ticket owns one repository and one bounded responsibility. No ticket may add cloud hosting, historical bypasses or guest-data logging.

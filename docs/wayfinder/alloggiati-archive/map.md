@@ -1,0 +1,50 @@
+# Wayfinder map: Archivio locale delle ricevute Alloggiati Web
+
+## Destination
+
+Una specifica MVP implementabile per un prodotto open source, locale-first e professionale, che assista l'utente autorizzato nel collegamento ad Alloggiati Web, nel download delle ricevute disponibili, nell'archiviazione verificabile su filesystem/cartelle montate e nell'esecuzione via Docker. GUI locale, CLI e browser automation/API saranno definiti dalla specifica; il cloud multiutente e gli storage cloud nativi sono futuri.
+
+La specifica deve distinguere ciò che il portale consente ufficialmente da ciò che non è verificabile o non va promesso, incluso il recupero di ricevute fino al 2020.
+
+## Notes
+
+- Dominio: credenziali Questura, Alloggiati Web, ricevute, conservazione documentale, privacy e automazione locale.
+- Consultare: grilling, domain-modeling, research, engineering-excellence, tigerstyle, container-test-matrix, cognitive-doc-design e issue-ops quando si passerà all'esecuzione.
+- Preferenze già espresse: Docker prima; GUI locale + CLI; vault locale cifrato; filesystem/cartella montata; prodotto pronto per uso professionale; cloud in una fase successiva.
+- Nessuna credenziale reale deve entrare nel repository, nei log o nella memoria.
+
+## Decisions so far
+
+- Destinazione scelta: produrre prima una specifica MVP, non implementare subito.
+- Perimetro iniziale: locale/Docker, con cloud multiutente rinviato.
+- Storico: il recupero fino al 2020 è un obiettivo da verificare, non una promessa.
+- Segreti: vault locale cifrato.
+- Archivio: filesystem locale e cartella montata.
+- Ricerca iniziale: il Web Service ufficiale documenta token WSKEY e ricevute fino a 30 giorni; il recupero fino al 2020 non è verificato e non sarà promesso.
+- Ricerca iniziale: core locale con Web Service ufficiale; BrowserOS Neo è ammesso per test e assistenza interattiva autorizzata, ma non come dipendenza embedded Docker. Profili/sessioni sono segreti e non vanno versionati.
+- Ricerca iniziale: gli esempi MIT/AGPL attribuiti a Federico Calicchia sono contestuali; non è stata trovata una raccomandazione generale verificata.
+- Test Neo autorizzato completato: elenco ricevute e due download PDF verificati; nessun contenuto è stato aperto o copiato e nessun bypass è stato tentato.
+- Manuali ufficiali revisionati: matrice 16x4, limite ricevute 30 giorni, Web Service `GenerateToken`/`Ricevuta`/`Tabella`, e supporto a più appartamenti per utenze abilitate.
+- Contratto MVP chiuso nel ticket [04 - Confine MVP di archivio e operatività professionale](issues/04-mvp-archive-contract.md): profili multi-struttura/appartamento, PDF+manifest+hash, PostgreSQL, ZIP export, GUI/CLI/scheduler, Redis sessioni/realtime, backup cifrato, retention minima 5 anni, job idempotenti/resumable, AGPLv3 e vector search opt-in.
+
+## Not yet specified
+
+- Quali date storiche oltre i 30 giorni siano eventualmente disponibili resta non verificato e non promesso.
+- Verifica completa cross-platform e packaging nativo Windows, Flatpak/Linux e macOS oltre il bundle Docker Compose.
+- Inventario finale delle licenze delle dipendenze, separazione del marchio e policy di redistribuzione AGPLv3.
+- Threat model, GDPR, responsabilità dell'operatore e criteri di rilascio professionale.
+- Dettagli di cifratura, audit e retention sincronizzata per il vector store opt-in delle ricevute.
+- Cloud multiutente, provider cloud nativi, dashboard e procedure di supporto future.
+
+## Out of scope
+
+- Bypass di autenticazione, CAPTCHA, limiti temporali, controlli anti-automazione o autorizzazioni del portale.
+- Acquisizione o uso di credenziali reali di terzi.
+- Cloud multiutente e gestione centralizzata delle credenziali nella MVP.
+- Pubblicazione o distribuzione di ricevute, dati ospiti o dati personali nel repository.
+
+## Frontier
+
+- [Implementation graph](implementation/README.md): six-repository implementation graph is defined.
+- [06 - Repository topology and module stacks](implementation/06-repository-topology-and-stacks.md): resolved by the operator; six repositories reference pinned master contracts.
+- Next executable ticket: [07 - Master contracts](implementation/07-master-contracts.md).

@@ -1,0 +1,19 @@
+# 12 - Compose the separate repositories
+
+Type: task
+Status: planned
+Blocked by: 08, 09, 10, 11
+Repository: cron-alloggiati-web-infra
+
+## Scope
+
+Create a separate infrastructure repository that pins backend, worker, frontend and CLI revisions. Provide Docker Compose, health checks, mounted archive/backup paths, non-secret environment examples, local development scripts and cleanup-safe test commands.
+
+## Acceptance
+
+- clean checkout can start the full local stack with documented commands;
+- PostgreSQL and Redis health checks gate dependent services;
+- persistent data is stored only in explicit mounted directories;
+- service versions are pinned and reproducible;
+- no credentials or real receipt files are in the repository;
+- Compose config validation and smoke tests pass.
