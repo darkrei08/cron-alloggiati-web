@@ -1,8 +1,8 @@
 # 08 - Implement backend API and metadata store
 
 Type: task
-Status: in_progress
-Blocked by: 07 ready at master commit 6d492d6
+Status: ready
+Blocked by: none; 07 ready at master commit 6d492d6
 Repository: cron-alloggiati-web-backend
 
 ## Scope
@@ -18,3 +18,14 @@ Create a separate Laravel API repository consuming the master contracts. Own Pos
 - duplicate dispatch and concurrent execution are tested as separate behaviors;
 - contract tests pass without live credentials or receipt files;
 - API health endpoint exposes no secrets.
+
+## Handoff
+
+- Repository: `cron-alloggiati-web-backend`.
+- Branch and commit: `dev`, `bcde95e` (`feat: add contract-facing archive API`).
+- Remote: pushed to `origin/dev`; no PR opened.
+- Contract pin: master commit `6d492d6`.
+- Checks: PASS `composer test:contract`; PASS PHP syntax for all `app`, `database`, `routes` and `tests` PHP files; PASS `composer validate --no-check-publish`; PASS `git diff --check`.
+- Integration: NOT RUN; full Laravel/PostgreSQL runtime is not provisioned in this checkout.
+- Scope note: archive search route, model and migration were included so the implementation covers the OpenAPI archive path.
+- Next action: frontend and CLI may consume backend commit `bcde95e`; full integration waits for the runtime compose ticket.

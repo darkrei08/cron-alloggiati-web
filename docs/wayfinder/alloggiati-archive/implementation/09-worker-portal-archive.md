@@ -1,8 +1,8 @@
 # 09 - Implement worker, official SOAP adapter and archive
 
 Type: task
-Status: in_progress
-Blocked by: 07 ready at master commit 6d492d6
+Status: ready
+Blocked by: none; 07 ready at master commit 6d492d6
 Repository: cron-alloggiati-web-worker
 
 ## Scope
@@ -19,3 +19,14 @@ Create a separate Python worker repository consuming the pinned contracts. Own W
 - PDF, manifest and SHA-256 sidecar are written atomically;
 - backup verification detects corruption;
 - no live credentials are used in automated tests.
+
+## Handoff
+
+- Repository: `cron-alloggiati-web-worker`.
+- Branch and commits: `dev`, `c7382a9` (`feat: add secure receipt archive worker`), cleanup `0b2f3dc` and `94f1d9e`.
+- Remote: pushed to `origin/dev`; no PR opened.
+- Contract pin: master commit `6d492d6`.
+- Checks: PASS isolated test install from `pyproject.toml`; PASS `/tmp/alloggiati-worker-test-venv/bin/python -m pytest -q` (10 tests); PASS `python3 -m compileall -q src tests`; PASS `python3 -m py_compile src/alloggiati_worker/*.py tests/*.py`; PASS `git diff --check`.
+- Host note: `python3 -m pytest -q` was BLOCKED because pytest is not installed globally; the isolated test environment passed.
+- Safety: no live portal, credentials or real receipt data used.
+- Next action: frontend/CLI can consume the worker contract boundary; infra can compose this worker after child revisions are pinned.

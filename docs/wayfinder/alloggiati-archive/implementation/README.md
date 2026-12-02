@@ -17,7 +17,7 @@ The current repository is the master documentation/control repository. Runtime m
 ## Dependency graph
 
 - `07` depends on `06`.
-- `08` and `09` depend on `07` and are now in progress in separate repositories against master commit `6d492d6`.
+- `08` and `09` depend on `07` and are READY in separate repositories against master commit `6d492d6`; their handoffs record checks and runtime limits.
 - `10` and `11` depend on `07` and the backend API contract; they may proceed in parallel after `08` publishes an API revision.
 - `12` depends on `08`, `09`, `10` and `11`.
 - `13` depends on `09` and explicit threat-model approval.
