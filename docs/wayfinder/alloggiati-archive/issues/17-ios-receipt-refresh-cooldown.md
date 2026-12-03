@@ -98,3 +98,43 @@ Il valore di default non va inventato come fatto sull'app concorrente. Va tratta
 - Copia del comportamento proprietario dell'app o reverse engineering non autorizzato.
 - Parallelizzazione aggressiva per ridurre il tempo di recupero.
 - Promessa di recupero di ricevute oltre la disponibilità ufficiale del portale.
+
+## Research result (2026-12-03)
+
+One `researcher` session gathered the public sources the acceptance asked for.
+
+**Officially documented**
+
+- `MANUALEWS.pdf` rev. 01 24/01/2022, page 17: `Ricevuta` accepts dates inside the last 30
+  days excluding the current one and answers with `esito`, `ErroreCod`, `ErroreDes`,
+  `ErroreDettaglio`. `GenerateToken` returns `issued`/`expires` (example 60 minutes).
+  No rate limit, quota, concurrency cap, `Retry-After` or cooldown appears anywhere in it.
+  https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/Download/Manuali/MANUALEWS.pdf
+- `manuale.pdf` page 23: a WSKEY can be generated once a day; page 4: three wrong codes force a
+  new login; page 16: the receipt list only covers the last 30 days.
+  https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/Download/Manuali/manuale.pdf
+- `FAQ.aspx`: 30-day download window, five-year retention, no request quota.
+  https://alloggiatiweb.poliziadistato.it/PortaleAlloggiati/FAQ.aspx
+
+**Observed or inferred**
+
+- The "at least six hours" floor exists only in the operator's in-app screenshot; the app site
+  and the App Store notes state no interval, so it is not publicly attributable to the portal.
+- Six hours is also the official submission deadline for stays under 24 hours: different
+  concept, never conflated.
+- Our live runs see HTTP 200 with `esito=false` and an `ErroreCod`; no `429` has ever appeared.
+
+**Pacing policy this supports**
+
+Serial per structure, one date per call, 1.5-3 s jittered delay, at most 30 calls per run;
+reuse the token until `expires` minus five minutes; six-hour automatic cooldown per
+structure/date after an empty answer, with manual `Riprova` separate and audited; backoff
+1 s / 5 s / 15 s / 60 s / 300 s capped at five attempts; no retry on authentication or
+permanent codes; skip today, future dates and dates that already hold a verified manifest;
+resume from the cursor with a 30 s startup spread; never auto-regenerate the WSKEY.
+
+**Still unverified**
+
+Whether the portal enforces server-side throttling and at which threshold, whether the six
+hours are enforced by the app, iOS scheduling or the portal, and any `429`/`Retry-After`
+behaviour. Absence of documentation is not absence of throttling.
