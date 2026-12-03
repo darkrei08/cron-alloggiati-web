@@ -8,6 +8,7 @@ with (ROOT / "openapi.json").open(encoding="utf-8") as handle:
     openapi = load(handle)
 assert openapi["openapi"] == "3.1.0"
 assert "/api/v1/jobs" in openapi["paths"]
+assert "/api/v1/search" in openapi["paths"]
 assert "Problem" in openapi["components"]["schemas"]
 
 for name in (
