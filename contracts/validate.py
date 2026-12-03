@@ -10,7 +10,12 @@ assert openapi["openapi"] == "3.1.0"
 assert "/api/v1/jobs" in openapi["paths"]
 assert "Problem" in openapi["components"]["schemas"]
 
-for name in ("job-state.schema.json", "archive-manifest.schema.json"):
+for name in (
+    "job-state.schema.json",
+    "archive-manifest.schema.json",
+    "worker-dispatch-request.schema.json",
+    "worker-dispatch-response.schema.json",
+):
     with (ROOT / "schemas" / name).open(encoding="utf-8") as handle:
         schema = load(handle)
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"

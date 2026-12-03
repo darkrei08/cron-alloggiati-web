@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alloggiati-archive.local/contracts/worker-dispatch-response.schema.json",
+  "title": "Worker receipt dispatch response",
+  "type": "object",
+  "required": ["contract_version", "job_id", "state", "downloaded_count", "empty_count", "rejected_count"],
+  "properties": {
+    "contract_version": {"const": "0.1.0"},
+    "job_id": {"type": "string", "format": "uuid"},
+    "state": {"type": "string", "enum": ["succeeded", "skipped", "permanent_failure"]},
+    "resume_cursor": {"type": ["string", "null"], "maxLength": 200},
+    "last_error_code": {"type": ["string", "null"], "maxLength": 80},
+    "downloaded_count": {"type": "integer", "minimum": 0},
+    "empty_count": {"type": "integer", "minimum": 0},
+    "rejected_count": {"type": "integer", "minimum": 0},
+    "archive_entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["receipt_date", "sha256", "verification_status"],
+        "properties": {
+          "receipt_date": {"type": "string", "format": "date"},
+          "protocol": {"type": ["string", "null"], "maxLength": 64},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "verification_status": {"const": "verified"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
