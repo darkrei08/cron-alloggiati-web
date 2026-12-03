@@ -1,7 +1,7 @@
 # 13 - Add optional isolated vector indexing
 
 Type: task
-Status: reopened (threat model recorded, engine implemented, exposure pending)
+Status: reopened (threat model recorded, engine implemented, route shipped behind a default-off flag)
 Blocked by: 09
 Repository: cron-alloggiati-web-worker or a separately approved vector repository
 
@@ -36,8 +36,9 @@ Residual risks accepted for the engine, and what closes them later:
 
 1. **The index is not encrypted.** It must sit on a volume the operator protects; encryption at
    rest needs a key source that the vault decision has not fixed yet.
-2. **No audit table for search queries.** The GUI needs a surface first; adding audit rows is
-   the next step when the backend route exists.
+2. **Search queries are not recorded, only counted.** The audit holds result count, duration
+   and time; the query text stays unlogged by design, so an investigation cannot reconstruct
+   what was searched.
 3. **Extraction is best effort.** A PDF whose streams are not literal or zlib cannot be indexed,
    and the engine reports it as skipped instead of guessing.
 
@@ -62,9 +63,24 @@ Real archive check inside the worker image, read-only mount of `data/archive`: 5
 indexed from the two archived receipts, nothing skipped, and the query `ricevuta` returned both
 receipt dates.
 
-## Still required before the feature is usable
+## Exposure (backend `GET /api/v1/search`)
 
-1. A backend route gated by an env flag and a per-structure opt-in column, default off.
-2. Encryption at rest for `VECTOR_ROOT`, decided with the vault work.
-3. Search audit rows and a GUI surface that shows the next allowed retry, not secrets.
-4. Deletion and retention hooks that remove the index with the structure.
+- `VECTOR_SEARCH_ENABLED` gates the route; unset or `false` answers `404 search_disabled`.
+- `structure_profiles.vector_search_enabled` gates one structure; a non opted-in structure
+  answers `403 search_disabled`, so the flag alone never exposes anything.
+- `vector_search_audits` records structure, result count, duration and time, and a check
+  constraint caps the count. No query text, no document content.
+- The backend forwards to the worker's `/internal/v1/search` with the shared token; an index
+  that was never built answers `404 index_unavailable`.
+- `VECTOR_ROOT` is a separate bind mount (`data/vectors`), never inside the canonical archive.
+
+Verified live on the Compose stack: flag off `404`, flag on with no opt-in `403`, opted in
+`200` with ranked chunks in 0.29 s, missing query `422`, unknown structure `404`, absent index
+`404 index_unavailable`, and one audit row per successful search. The opt-in and the flag were
+returned to their defaults afterwards.
+
+## Still required before the feature is complete
+
+1. Encryption at rest for `VECTOR_ROOT`, decided with the vault work.
+2. A GUI surface: the route exists, the browser does not use it yet.
+3. Deletion and retention hooks that remove the index with the structure.

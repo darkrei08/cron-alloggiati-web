@@ -104,3 +104,15 @@ Stage 4: ticket 13 reopened with a threat model and a working, tested engine in 
 ticket.
 
 Stage 5: worker `31927fb` and this repository are published on `dev`; PR #1 stays open.
+
+## Stage 6 - Vector search exposure
+
+Added the backend route, the default-off deployment flag, the per-structure opt-in column and
+the audit table; the worker gained `/internal/v1/search` and a `VECTOR_ROOT` mount. Contracts,
+`ApiContract` validation and the contract test cover the new shape.
+
+Verified live: flag off `404 search_disabled`, flag on without opt-in `403`, opted in `200`
+with two ranked chunks in 0.29 s, missing query `422`, unknown structure `404`, unbuilt index
+`404 index_unavailable`, one audit row with no query text. `validate-compose.sh`, `smoke.sh`,
+worker `pytest` (44 passed) and `php tests/ContractTest.php` all pass. Flag and opt-in restored
+to their safe defaults.
