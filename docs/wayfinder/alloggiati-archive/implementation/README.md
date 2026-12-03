@@ -19,7 +19,7 @@ The current repository is the master documentation/control repository. Runtime m
 - `07` depends on `06`.
 - `08` and `09` depend on `07` and are READY in separate repositories against master commit `6d492d6`; their handoffs record checks and runtime limits.
 - `10` and `11` depend on `07` and the backend API contract; both are READY at frontend `fbca469` and CLI `6c33c66` against backend commit `bcde95e`.
-- `12` depends on `08`, `09`, `10` and `11`.
+- `12` depends on ready tickets `08`, `09`, `10` and `11` and is now in progress.
 - `13` depends on `09` and explicit threat-model approval.
 - `14` depends on `12` and all enabled modules.
 

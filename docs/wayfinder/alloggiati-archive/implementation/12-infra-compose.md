@@ -1,8 +1,8 @@
 # 12 - Compose the separate repositories
 
 Type: task
-Status: planned
-Blocked by: 08, 09, 10, 11
+Status: in_progress
+Blocked by: 08, 09, 10, 11 ready at bcde95e, 94f1d9e, fbca469 and 6c33c66
 Repository: cron-alloggiati-web-infra
 
 ## Scope
