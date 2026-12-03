@@ -20,13 +20,13 @@ The current repository is the master documentation/control repository. Runtime m
 ## Dependency graph
 
 - `07` depends on `06`.
-- `08` and `09` depend on `07` and are READY in separate repositories against master commit `6d492d6`; their handoffs record checks and runtime limits.
-- `10` and `11` depend on `07` and the backend API contract; both are READY at frontend `fbca469` and CLI `6c33c66` against backend commit `bcde95e`.
-- `12` depends on ready tickets `08`, `09`, `10` and `11` and is READY at infra commit `20e6c32`.
+- `08` and `09` depend on `07` and are READY in separate repositories; backend dispatch is now at `39df4e7` and worker dispatch is at `d3f05e1`.
+- `10` and `11` depend on `07` and the backend API contract; both remain READY at frontend `fbca469` and CLI `6c33c66`.
+- `12` depends on ready tickets `08`, `09`, `10` and `11`; its worker-enabled Compose update is at infra `a51d8da`.
 - `13` depends on `09` and explicit threat-model approval.
 - `14` depends on `12` and all enabled modules; it is READY with the report in `14-cross-platform-report.md`. Ticket `13` remains optional and disabled.
-- `15` depends on `09`; the worker corrections are published at `471914f`, and the opt-in live run waits for operator credentials in the git-ignored `worker/.env.portal.test`.
-- `16` depends on `08`, `09`, `10` and `12`; it is planned because no component ships an image and the backend job handler is still empty.
+- `15` depends on `09`; the worker corrections are published at `471914f` and the authenticated live run is recorded in ticket 15.
+- `16` depends on `08`, `09`, `10` and `12`; its dispatch contract is master `2b40f34`, while the remaining Laravel/frontend runtime and GUI verification are still in progress.
 - `17` is a research ticket based on public documentation and operator-provided iOS evidence; it can be resolved independently of live credentials.
 
 One ticket owns one repository and one bounded responsibility. Contract and security improvements are recorded in [implementation-improvements.md](../research/implementation-improvements.md). No ticket may add cloud hosting, historical bypasses or guest-data logging.

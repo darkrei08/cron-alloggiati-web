@@ -51,11 +51,11 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - [Implementation graph](implementation/README.md): six-repository implementation graph is defined and refined with contract/security controls.
 - [06 - Repository topology and module stacks](implementation/06-repository-topology-and-stacks.md): resolved by the operator; six repositories reference pinned master contracts.
 - [07 - Master contracts](implementation/07-master-contracts.md): ready; OpenAPI 3.1, JSON Schemas and six synthetic SOAP fixtures validate locally.
-- Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `bcde95e`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `94f1d9e`.
+- Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `39df4e7`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `d3f05e1` with the dispatch service extension.
 - Frontend ticket 10 is ready at `cron-alloggiati-web-frontend` commit `fbca469`; CLI ticket 11 is ready at `cron-alloggiati-web-cli` commit `6c33c66`.
-- Infra ticket 12 is ready at `cron-alloggiati-web-infra` commit `99c76f0`, composing pins for backend `bcde95e`, worker `471914f`, frontend `fbca469` and CLI `6c33c66`.
+- Infra ticket 12 is ready at `cron-alloggiati-web-infra` commit `a51d8da`, composing pins for backend `39df4e7`, worker `d3f05e1`, frontend `fbca469` and CLI `6c33c66`.
 - Cross-platform ticket 14 is ready: Linux Compose health/cleanup and the Linux distribution shell matrix pass; Windows and macOS are explicitly not run from this Linux host.
 - The MVP execution graph is complete through ticket 14. Optional vector search ticket 13 remains disabled and unimplemented.
-- Ticket 15 realigns the worker with the published SOAP operations and adds an opt-in live receipt test; the live run waits for operator credentials in the git-ignored `worker/.env.portal.test`.
-- Ticket 16 is planned for the missing full-stack path: real component images and a backend job that actually reaches the worker.
+- Ticket 15 realigns the worker with the published SOAP operations and records the authenticated live receipt test; credentials remain in the git-ignored `worker/.env.portal.test`.
+- Ticket 16 is in progress: the dispatch contract, backend queue handoff, worker HTTP service and worker Compose image are implemented; runnable Laravel/frontend images and GUI verification remain.
 - [17 - Determinare il cooldown del refresh massivo delle ricevute su iOS](issues/17-ios-receipt-refresh-cooldown.md) is in progress: operator screenshot confirms an automatic retry floor of at least six hours per structure/date, with manual `Riprova` separate.

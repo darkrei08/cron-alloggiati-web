@@ -1,23 +1,26 @@
 # 16 - Execute one receipt job end to end from the GUI
 
 Type: task
-Status: planned
-Blocked by: an explicit backend/worker dispatch decision, component images, and an
-authorized worker commit
+Status: in progress
+Blocked by: a runnable Laravel backend/frontend runtime and GUI integration verification
 Repositories: this repository (coordination and contract), `cron-alloggiati-web-backend`,
 `cron-alloggiati-web-worker`, `cron-alloggiati-web-frontend`, `cron-alloggiati-web-infra`
 
 ## Current state
 
-Receipt retrieval works only through the worker test; nothing connects the GUI to it.
+The first dispatch slice is now implemented, but the GUI still does not have a runnable
+backend/frontend runtime.
 
-- `backend/app/Jobs/ProcessReceiptJob.php`: `handle()` is empty and no component calls
-  the worker, so a GUI job never produces an archive artifact.
-- `infra/compose.yaml`: `backend`, `worker` and `cli` run `alpine` sleep placeholders and
-  `frontend` serves an Nginx placeholder page; no component ships a Dockerfile.
-- `infra/components.lock`: `worker` is now pinned at `471914f`; ticket 15 is published,
-  but the runtime still has no real worker-facing service.
-- Ticket 15 GUI evidence used a contract-shaped stub API, not a live backend and worker.
+- `contracts/schemas/worker-dispatch-request.schema.json` and
+  `worker-dispatch-response.schema.json` define the internal JSON boundary.
+- `backend/app/Jobs/ProcessReceiptJob.php` sends one validated job to the worker and
+  records safe job/archive metadata; portal access remains worker-only.
+- `worker/src/alloggiati_worker/service.py` exposes authenticated `/health` and
+  `/internal/v1/receipt-jobs`, with per-structure locking and mounted-vault credentials.
+- `infra/compose.yaml` builds and health-checks the worker, mounts the vault read-only and
+  pins backend `39df4e7`, worker `d3f05e1` and infra `a51d8da`.
+- The backend service and frontend are still scaffold placeholders, so GUI evidence remains
+  contract-stub evidence rather than a real backend/worker run.
 
 ## Scope
 
@@ -47,11 +50,21 @@ Keep PostgreSQL authoritative for job state and keep the worker as the only port
 
 ## Blockers
 
-- Ticket 15 is committed at worker `471914f`, so the pin is available; the remaining
-  blockers are the missing runtime images and the backend/worker dispatch implementation.
-- The backend has no installed Laravel dependencies here, so `ProcessReceiptJob` cannot
-  be executed or tested in this workspace.
-- No component repository contains a Dockerfile yet.
+- The dispatch contract is published at master `2b40f34`; backend `39df4e7`, worker
+  `d3f05e1` and infra `a51d8da` consume the compatible shape.
+- The backend has no installed Laravel dependencies or runnable application entrypoint in
+  this workspace, so the queue job is syntax/contract-tested but not executed end to end.
+- The frontend and backend images remain placeholders; GUI-to-worker success and archive
+  search through the real API are not verified.
+
+## Current verification
+
+- PASS `python3 contracts/validate.py` and JSON validation for both dispatch schemas.
+- PASS worker `pytest -q`: 39 passed; `compileall` passed.
+- PASS backend `php -l app/Jobs/ProcessReceiptJob.php` and `php tests/ContractTest.php`.
+- PASS worker Docker build with `.env.portal.test` and `.live-archive` excluded by `.dockerignore`.
+- PASS `docker compose up -d --build`, worker health response, and `docker compose down`;
+  this proves the worker Compose slice only, not the GUI flow.
 
 ## Verification when ready
 
