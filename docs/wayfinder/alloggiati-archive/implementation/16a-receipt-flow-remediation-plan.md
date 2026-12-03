@@ -93,6 +93,7 @@ d432114` removes it (image rebuilt, `SQLITE_ABSENT` and `ENV_ABSENT` inside the 
 
 ### Residual defects, recorded rather than fixed
 
+All three were closed in the second pass below; this table keeps the original audit.
 1. Cursor resume does not exist: the worker always returns `resume_cursor: null` and
    `QUEUE_CONNECTION=sync` provides no retry, so recovery is idempotent re-run only.
 2. When the worker is down, `POST /api/v1/jobs` answers `503` while the job row is already
@@ -104,6 +105,37 @@ d432114` removes it (image rebuilt, `SQLITE_ABSENT` and `ENV_ABSENT` inside the 
 - Windows and macOS runtime; the cross-platform matrix remains Linux only.
 - The browser reached the GUI through a temporary extra host port mapping used for the test
   and removed afterwards; the compose file still publishes the GUI on loopback only.
+
+
+### Residual defects closed in a second pass (2026-12-03)
+
+Published as backend `ea88c11`, worker `6b993c4`, frontend `d96ed01`, infra `9c3c723`.
+
+1. **Cursor resume exists now.** The dispatch request accepts an optional `resume_cursor`
+   (published in `contracts/schemas/worker-dispatch-request.schema.json`), the backend sends
+   the stored value on every retry, and the worker starts after it and returns the newest
+   date it processed. Verified live against the portal: a request with `resume_cursor`
+   `2026-11-27` for `2026-11-27..2026-11-29` skipped `2026-11-28`, counted `2026-11-29` as
+   empty, and answered `resume_cursor: 2026-11-29`; worker tests cover the parser bounds, the
+   resume start and the cursor direction.
+2. **The caller keeps the job id when dispatch fails.** `POST /api/v1/jobs` now returns the
+   persisted job instead of `503`. Verified with `QUEUE_CONNECTION=sync` and the worker
+   stopped: `202` with the job id, `state: permanent_failure`,
+   `last_error_code: worker_unavailable`.
+3. **Dispatch is asynchronous.** A `queue` service consumes the Laravel database queue
+   (`php artisan queue:work database --tries=3 --backoff=30,120`), so the HTTP request no
+   longer blocks on a portal retrieval and the retry policy applies. The database driver was
+   chosen over Redis because the backend image ships neither `ext-redis` nor `predis`.
+   Verified: `POST` answered `202` in 0.08 s, the job moved `pending` -> `running` ->
+   `skipped`, the `jobs` table drained to zero rows, and `resume_cursor` was persisted.
+
+A fourth defect surfaced while testing and is fixed: nginx cached the backend IP at startup,
+so every backend re-creation left the GUI on `502` until the frontend restarted. The frontend
+now resolves the backend per request through the Docker DNS (`resolver 127.0.0.11 valid=10s`);
+after a forced backend re-creation the GUI answered `200` without touching the frontend.
+
+Remaining, not fixed here: the OAuth-free portal test still uses one local vault file, and
+`skipped_count`/`resume_cursor` have no GUI surface yet.
 
 ## Acceptance
 
