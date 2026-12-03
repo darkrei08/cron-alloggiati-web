@@ -52,5 +52,5 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - [06 - Repository topology and module stacks](implementation/06-repository-topology-and-stacks.md): resolved by the operator; six repositories reference pinned master contracts.
 - [07 - Master contracts](implementation/07-master-contracts.md): ready; OpenAPI 3.1, JSON Schemas and six synthetic SOAP fixtures validate locally.
 - Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `bcde95e`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `94f1d9e`.
-- Frontend ticket 10 and CLI ticket 11 are in progress in separate repositories against backend commit `bcde95e` and master contract `6d492d6`.
-- Infra remains blocked on their child runtime slices.
+- Frontend ticket 10 is ready at `cron-alloggiati-web-frontend` commit `fbca469`; CLI ticket 11 is ready at `cron-alloggiati-web-cli` commit `6c33c66`.
+- Infra ticket 12 can now compose backend, worker, frontend and CLI; cross-platform acceptance remains pending.
