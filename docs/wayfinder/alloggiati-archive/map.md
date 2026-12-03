@@ -53,5 +53,5 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - [07 - Master contracts](implementation/07-master-contracts.md): ready; OpenAPI 3.1, JSON Schemas and six synthetic SOAP fixtures validate locally.
 - Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `bcde95e`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `94f1d9e`.
 - Frontend ticket 10 is ready at `cron-alloggiati-web-frontend` commit `fbca469`; CLI ticket 11 is ready at `cron-alloggiati-web-cli` commit `6c33c66`.
-- Infra ticket 12 is in progress and will compose backend `bcde95e`, worker `94f1d9e`, frontend `fbca469` and CLI `6c33c66`.
-- Cross-platform acceptance remains pending after Compose validation.
+- Infra ticket 12 is ready at `cron-alloggiati-web-infra` commit `20e6c32`, composing pins for backend `bcde95e`, worker `94f1d9e`, frontend `fbca469` and CLI `6c33c66`.
+- Cross-platform acceptance remains pending; the Compose validation and smoke scripts pass without starting containers.
