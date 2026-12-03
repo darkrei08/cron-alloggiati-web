@@ -11,6 +11,7 @@
     "resume_cursor": {"type": ["string", "null"], "maxLength": 200},
     "last_error_code": {"type": ["string", "null"], "maxLength": 80},
     "downloaded_count": {"type": "integer", "minimum": 0},
+    "skipped_count": {"type": "integer", "minimum": 0},
     "empty_count": {"type": "integer", "minimum": 0},
     "rejected_count": {"type": "integer", "minimum": 0},
     "archive_entries": {

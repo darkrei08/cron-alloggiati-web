@@ -1,26 +1,29 @@
 # 16 - Execute one receipt job end to end from the GUI
 
 Type: task
-Status: in progress
-Blocked by: a runnable Laravel backend/frontend runtime and GUI integration verification
+Status: resolved
+Blocked by: nothing
 Repositories: this repository (coordination and contract), `cron-alloggiati-web-backend`,
 `cron-alloggiati-web-worker`, `cron-alloggiati-web-frontend`, `cron-alloggiati-web-infra`
 
 ## Current state
 
-The first dispatch slice is now implemented, but the GUI still does not have a runnable
-backend/frontend runtime.
+Verified end to end on 2026-12-03 against the live portal, with the stack built from
+backend `fed601d`, worker `387d4c2`, frontend `ff83747`, cli `0717825`, infra `43015eb`.
 
-- `contracts/schemas/worker-dispatch-request.schema.json` and
-  `worker-dispatch-response.schema.json` define the internal JSON boundary.
-- `backend/app/Jobs/ProcessReceiptJob.php` sends one validated job to the worker and
-  records safe job/archive metadata; portal access remains worker-only.
-- `worker/src/alloggiati_worker/service.py` exposes authenticated `/health` and
-  `/internal/v1/receipt-jobs`, with per-structure locking and mounted-vault credentials.
-- `infra/compose.yaml` builds and health-checks the worker, mounts the vault read-only and
-  pins backend `39df4e7`, worker `d3f05e1` and infra `a51d8da`.
-- The backend service and frontend are still scaffold placeholders, so GUI evidence remains
-  contract-stub evidence rather than a real backend/worker run.
+Two defects surfaced only when the real HTTP path ran, and both are fixed:
+
+- The backend image kept Laravel `create-project`'s `.env` (`DB_CONNECTION=sqlite`).
+  In the `artisan serve` child process that file beat the Compose `DB_*` variables, so
+  every database route answered `503` from an empty sqlite file while `migrate` and
+  `tinker` used PostgreSQL. Validation-only routes returned `422` and looked healthy.
+  Fixed by removing `/app/.env` at build time (`backend fed601d`).
+- The worker counted the portal's "no receipt for this date" answer (operation error
+  code `51`) as a rejection, so a quiet window ended in `permanent_failure`. A re-run
+  also re-downloaded an already archived receipt, because the portal renders a fresh
+  PDF per call and the digest-based receipt key cannot deduplicate. Fixed by treating
+  `51` as empty and skipping dates that already hold a verified manifest, reported as
+  `skipped_count` (`worker 387d4c2`, contract schema updated first).
 
 ## Scope
 
@@ -50,21 +53,36 @@ Keep PostgreSQL authoritative for job state and keep the worker as the only port
 
 ## Blockers
 
-- The dispatch contract is published at master `2b40f34`; backend `39df4e7`, worker
-  `d3f05e1` and infra `a51d8da` consume the compatible shape.
-- The backend has no installed Laravel dependencies or runnable application entrypoint in
-  this workspace, so the queue job is syntax/contract-tested but not executed end to end.
-- The frontend and backend images remain placeholders; GUI-to-worker success and archive
-  search through the real API are not verified.
+None. The GUI issues the same `POST /api/v1/jobs` call that the verification below
+exercised.
 
 ## Current verification
 
-- PASS `python3 contracts/validate.py` and JSON validation for both dispatch schemas.
-- PASS worker `pytest -q`: 39 passed; `compileall` passed.
-- PASS backend `php -l app/Jobs/ProcessReceiptJob.php` and `php tests/ContractTest.php`.
-- PASS worker Docker build with `.env.portal.test` and `.live-archive` excluded by `.dockerignore`.
-- PASS `docker compose up -d --build`, worker health response, and `docker compose down`;
-  this proves the worker Compose slice only, not the GUI flow.
+Local Compose, images built from the pinned revisions:
+
+- PASS `./scripts/validate-compose.sh` and `./scripts/smoke.sh` (infra `43015eb`).
+- PASS `docker compose up -d`: postgres, redis, worker, backend and frontend report
+  healthy; `GET /api/v1/structures` answers `200` from PostgreSQL.
+- PASS real retrieval, window `2026-11-28..2026-11-28` via `POST /api/v1/jobs`
+  (`202`, then job `d334b584...` reached `succeeded`): PDF 67358 bytes starting
+  `%PDF-1.7`, manifest with `receipt_date`, `sha256`, `verification_status=verified`,
+  and `.sha256` sidecar in `sha256sum` form whose digest matches the PDF bytes.
+- PASS archive location: `data/archive/<structure>/2026/11/receipt-9760d406....{pdf,manifest.json,sha256}`,
+  and one `archive_entries` row with the same digest.
+- PASS quiet window `2026-11-30..2026-12-02`: job `skipped`, `last_error_code` null
+  (previously `permanent_failure` with code `51`).
+- PASS idempotency: repeating the same `idempotency_key` returns the same job id and
+  creates no job row.
+- PASS re-run of `2026-11-28` with a new key: job `skipped`, archive stays at 3 files
+  and 1 `archive_entries` row, no duplicate PDF.
+- PASS `python3 contracts/validate.py` (contracts and 10 SOAP fixtures).
+- PASS worker `pytest -q -k "not live"`: 34 passed, including the new
+  no-receipt-code and already-archived-date cases.
+- PASS backend `php -l` on the changed Dockerfile path is not applicable; the image
+  rebuild plus the `200` on `/api/v1/structures` is the check.
+
+Not verified: a human click in the browser GUI (the API call behind it was exercised),
+and resume of an interrupted job, because no job was interrupted in this run.
 
 ## Verification when ready
 
