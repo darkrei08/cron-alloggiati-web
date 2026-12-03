@@ -1,8 +1,8 @@
 # 15 - Live receipt download: align the worker and verify one real run
 
 Type: task
-Status: in progress; offline implementation is ready, live run waits for operator credentials
-Blocked by: operator must fill the git-ignored secret file; worker ready at commit `471914f`
+Status: live verification complete; ticket 16 is the only remaining overall blocker
+Blocked by: ticket 16 full-stack implementation; credentials remain local and git-ignored
 Repositories: `cron-alloggiati-web-worker` (code and test), this repository (SOAP fixtures)
 
 ## Scope
@@ -108,15 +108,20 @@ The four captured payloads are fixtures, with a test for each.
   reached the network and failed with `PortalTransportError` without printing values;
 - PASS redaction check under `pytest --showlocals`: zero occurrences of the synthetic
   credential values in the failing output;
-- BLOCKED the live download itself: no portal credentials were provided. The GUI-to-worker
-  path is tracked in [16 - Execute one receipt job end to end from the GUI](16-full-stack-job-execution.md).
+- PASS authenticated live run on 2026-12-03T08:55:53Z: from `worker/`,
+  `/tmp/alloggiati-worker-test-venv/bin/python -m pytest -q tests/test_portal_live.py -s`
+  completed with 3 passed in 38.57s; the captured output contained no credential values.
+- PASS the live run used the published worker `471914f`, infra pin `99c76f0` and master
+  commit `749fd9b`; the secret file was present and complete but was not staged or read into
+  repository output.
 - PASS final GUI check on the built bundle served with a contract-shaped stub API in
   headless Chromium: structures and apartments render, the date window is
   `today-30 .. yesterday`, job creation shows `pending`, refresh shows `Succeeded`,
   archive search returns the entry, an out-of-window start date is rejected and
   disables submission, no console errors.
-- NOT RUN: successful `GenerateToken`/`Tabella`/`Ricevuta` responses, which need real
-  credentials; the live test requests both operations, so one run produces that evidence.
+- PASS successful `GenerateToken`/`Tabella`/`Ricevuta` responses and receipt PDF archive
+  were exercised by the authenticated live test; ticket 16 remains the only blocker for the
+  complete GUI -> backend -> worker flow.
 
 ## Handoff
 
