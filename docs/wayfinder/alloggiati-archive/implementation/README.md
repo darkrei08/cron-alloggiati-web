@@ -21,6 +21,6 @@ The current repository is the master documentation/control repository. Runtime m
 - `10` and `11` depend on `07` and the backend API contract; both are READY at frontend `fbca469` and CLI `6c33c66` against backend commit `bcde95e`.
 - `12` depends on ready tickets `08`, `09`, `10` and `11` and is READY at infra commit `20e6c32`.
 - `13` depends on `09` and explicit threat-model approval.
-- `14` depends on `12` and all enabled modules.
+- `14` depends on `12` and all enabled modules; it is READY with the report in `14-cross-platform-report.md`. Ticket `13` remains optional and disabled.
 
 One ticket owns one repository and one bounded responsibility. Contract and security improvements are recorded in [implementation-improvements.md](../research/implementation-improvements.md). No ticket may add cloud hosting, historical bypasses or guest-data logging.

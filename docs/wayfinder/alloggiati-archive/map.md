@@ -54,4 +54,5 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `bcde95e`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `94f1d9e`.
 - Frontend ticket 10 is ready at `cron-alloggiati-web-frontend` commit `fbca469`; CLI ticket 11 is ready at `cron-alloggiati-web-cli` commit `6c33c66`.
 - Infra ticket 12 is ready at `cron-alloggiati-web-infra` commit `20e6c32`, composing pins for backend `bcde95e`, worker `94f1d9e`, frontend `fbca469` and CLI `6c33c66`.
-- Cross-platform acceptance remains pending; the Compose validation and smoke scripts pass without starting containers.
+- Cross-platform ticket 14 is ready: Linux Compose health/cleanup and the Linux distribution shell matrix pass; Windows and macOS are explicitly not run from this Linux host.
+- The MVP execution graph is complete through ticket 14. Optional vector search ticket 13 remains disabled and unimplemented.
