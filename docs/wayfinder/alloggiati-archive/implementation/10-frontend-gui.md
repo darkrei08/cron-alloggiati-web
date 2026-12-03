@@ -1,8 +1,8 @@
 # 10 - Implement the local GUI
 
 Type: task
-Status: planned
-Blocked by: 07, 08
+Status: in_progress
+Blocked by: 07 ready at master commit 6d492d6; 08 ready at backend commit bcde95e
 Repository: cron-alloggiati-web-frontend
 
 ## Scope
