@@ -81,8 +81,24 @@ Local Compose, images built from the pinned revisions:
 - PASS backend `php -l` on the changed Dockerfile path is not applicable; the image
   rebuild plus the `200` on `/api/v1/structures` is the check.
 
-Not verified: a human click in the browser GUI (the API call behind it was exercised),
-and resume of an interrupted job, because no job was interrupted in this run.
+Additional pass on the same day, after publication:
+
+- PASS GUI click in a real browser (BrowserOS): "Start retrieval" for `2026-11-23` moved the
+  job `pending` -> `succeeded`; `receipt-648e0e5b....pdf`, its manifest and sidecar appeared
+  and the GUI archive table reported the same digest `648e0e5b...`.
+- PASS HTTP database access proven against PostgreSQL: `GET /api/v1/structures` returned the
+  row inserted through `psql`, `POST /api/v1/jobs` created a `receipt_jobs` row visible in
+  PostgreSQL, and the image's sqlite file kept the same hash and mtime, with no `.env` and
+  no `structure_profiles` table to read from.
+- PASS recovery after interruption, with a defect found: with the worker stopped,
+  `POST /api/v1/jobs` answers `503` while the row is already
+  `permanent_failure`/`worker_unavailable`, so the caller never learns the job id. After
+  restarting the worker, re-running the same range finished `skipped` with the archive
+  unchanged.
+
+Still not verified: cursor-based resume. `resume_cursor` is plumbed through the backend and
+the response contract, but the worker always returns `null` and `QUEUE_CONNECTION=sync`
+provides no retry, so recovery is idempotent re-run rather than resume from a cursor.
 
 ## Verification when ready
 
