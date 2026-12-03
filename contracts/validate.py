@@ -21,7 +21,7 @@ assert manifest["contract_version"] == "0.1.0"
 assert len(manifest["sha256"]) == 64
 
 fixtures = sorted((ROOT / "fixtures" / "soap").glob("*.xml"))
-assert len(fixtures) == 6
+assert len(fixtures) == 10
 for fixture in fixtures:
     raw = fixture.read_bytes()
     upper = raw.upper()
@@ -29,4 +29,4 @@ for fixture in fixtures:
         assert marker not in upper, f"unsafe XML marker in {fixture.name}"
     fromstring(raw)
 
-print(f"PASS: contracts and {len(fixtures)} synthetic SOAP fixtures")
+print(f"PASS: contracts and {len(fixtures)} SOAP fixtures")
