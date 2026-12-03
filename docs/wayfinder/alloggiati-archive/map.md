@@ -51,13 +51,13 @@ La specifica deve distinguere ciò che il portale consente ufficialmente da ciò
 - [Implementation graph](implementation/README.md): six-repository implementation graph is defined and refined with contract/security controls.
 - [06 - Repository topology and module stacks](implementation/06-repository-topology-and-stacks.md): resolved by the operator; six repositories reference pinned master contracts.
 - [07 - Master contracts](implementation/07-master-contracts.md): ready; OpenAPI 3.1, JSON Schemas and six synthetic SOAP fixtures validate locally.
-- Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `fed601d`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `387d4c2`.
+- Backend ticket 08 is ready at `cron-alloggiati-web-backend` commit `d432114`; worker ticket 09 is ready at `cron-alloggiati-web-worker` commit `387d4c2`.
 - Frontend ticket 10 is ready at `cron-alloggiati-web-frontend` commit `ff83747`; CLI ticket 11 is ready at `cron-alloggiati-web-cli` commit `0717825`.
-- Infra ticket 12 is ready at `cron-alloggiati-web-infra` commit `4dc1683`, composing pins for backend `fed601d`, worker `387d4c2`, frontend `ff83747` and CLI `0717825`.
+- Infra ticket 12 is ready at `cron-alloggiati-web-infra` commit `9633975`, composing pins for backend `d432114`, worker `387d4c2`, frontend `ff83747` and CLI `0717825`.
 - Cross-platform ticket 14 is ready: Linux Compose health/cleanup and the Linux distribution shell matrix pass; Windows and macOS are explicitly not run from this Linux host.
 - The MVP execution graph is complete through ticket 14. Optional vector search ticket 13 remains disabled and unimplemented.
 - Ticket 15 realigns the worker with the published SOAP operations and records the authenticated live receipt test; credentials remain in the git-ignored `worker/.env.portal.test`.
 - [16 - Execute one receipt job end to end from the GUI](implementation/16-full-stack-job-execution.md) is resolved: a real job reached `succeeded` from a browser click, the PDF/manifest/SHA-256 landed under `ARCHIVE_PATH`, a quiet window is `skipped`, and a re-run does not duplicate the archive.
 - [16a - Receipt flow and Compose stack remediation plan](implementation/16a-receipt-flow-remediation-plan.md) records the audit, the reused fixes and the residual defects: no cursor resume, a `503` that hides the job id when the worker is down, and no queue worker service.
-- Published for review as PR #1 (`dev` -> `main`) in this repository, with backend `fed601d`, worker `387d4c2`, infra `4dc1683`, frontend `ff83747` and cli `0717825` on their `dev` branches.
+- Published for review as PR #1 (`dev` -> `main`) in this repository, with backend `d432114`, worker `387d4c2`, infra `9633975`, frontend `ff83747` and cli `0717825` on their `dev` branches.
 - [17 - Determinare il cooldown del refresh massivo delle ricevute su iOS](issues/17-ios-receipt-refresh-cooldown.md) is in progress: operator screenshot confirms an automatic retry floor of at least six hours per structure/date, with manual `Riprova` separate.

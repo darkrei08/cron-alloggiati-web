@@ -9,7 +9,7 @@ Repositories: this repository (coordination and contract), `cron-alloggiati-web-
 ## Current state
 
 Verified end to end on 2026-12-03 against the live portal, with the stack built from
-backend `fed601d`, worker `387d4c2`, frontend `ff83747`, cli `0717825`, infra `43015eb`.
+backend `d432114`, worker `387d4c2`, frontend `ff83747`, cli `0717825`, infra `9633975`.
 
 Two defects surfaced only when the real HTTP path ran, and both are fixed:
 

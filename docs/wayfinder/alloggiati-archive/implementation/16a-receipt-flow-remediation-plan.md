@@ -85,6 +85,12 @@ Corrections made in this pass: `infra 4dc1683` aligns `components.lock` with the
 revisions, and the superproject commit `c462b46` records the published `cli`, `frontend` and
 `infra` revisions so a fresh submodule update reproduces the stack.
 
+Post-publication follow-up: the image still carried the scaffold `database/database.sqlite`
+file, so a missing `DB_*` variable would have written there instead of failing. `backend
+d432114` removes it (image rebuilt, `SQLITE_ABSENT` and `ENV_ABSENT` inside the container,
+`migrate` reports nothing to run, `GET /api/v1/structures` still returns the PostgreSQL row),
+`infra 9633975` pins it, and the backend can now only reach the Compose PostgreSQL settings.
+
 ### Residual defects, recorded rather than fixed
 
 1. Cursor resume does not exist: the worker always returns `resume_cursor: null` and
