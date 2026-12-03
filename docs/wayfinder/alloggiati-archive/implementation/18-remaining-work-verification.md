@@ -116,3 +116,13 @@ with two ranked chunks in 0.29 s, missing query `422`, unknown structure `404`, 
 `404 index_unavailable`, one audit row with no query text. `validate-compose.sh`, `smoke.sh`,
 worker `pytest` (44 passed) and `php tests/ContractTest.php` all pass. Flag and opt-in restored
 to their safe defaults.
+
+## Stage 7 - GUI surface for search
+
+Frontend `5e7ad7d` adds the "Content search" panel and turns a disabled feature into a notice
+rather than an error. Verified: `npm run test` 7 passed, `npm run build` clean, the served bundle
+carries the panel and both notices, an opted-in structure answered `200` with two hits through the
+GUI origin, and restoring the defaults returned `404 search_disabled`.
+
+The encryption-at-rest question is recorded in ticket 13 as three options with a recommendation
+(encrypted host volume); it stays open because it changes the deployment.

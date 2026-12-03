@@ -79,8 +79,36 @@ Verified live on the Compose stack: flag off `404`, flag on with no opt-in `403`
 `404 index_unavailable`, and one audit row per successful search. The opt-in and the flag were
 returned to their defaults afterwards.
 
+## GUI surface (frontend `5e7ad7d`)
+
+A fourth panel, "Content search", sends the trimmed query to the route and renders date, score,
+match excerpt and a truncated hash. A disabled feature is a notice, not an error: `search_disabled`
+reads "Content search is not enabled for this structure", `index_unavailable` reads "The content
+index for this structure has not been built yet", and only a transport failure uses the error
+state with a retry.
+
+Verified on the Compose stack: the served bundle carries the panel, both notices and the route
+path; with the flag on and the structure opted in the same origin answered `200` with two hits;
+after restoring the defaults the same request answered `404 search_disabled` and the opt-in
+returned to false.
+
+## Decision still required: encryption at rest for `VECTOR_ROOT`
+
+Three options, cheapest first. The choice is the operator's because it changes the deployment.
+
+1. **Encrypted host volume (recommended).** Keep the index plaintext and require `data/vectors`
+   to live on a LUKS-encrypted filesystem, documented in the onboarding guide. Cost: none in
+   code, one paragraph in the docs and a check that the path is not on the root filesystem.
+2. **Harness-level encryption.** Encrypt the JSON payload with a key from the vault before
+   writing, decrypt on read. Cost: key handling in the worker, a rotation path, and the search
+   path now needs the vault unlocked, so a missed unlock turns search into an error.
+3. **Drop the index.** Serve content search only through a rebuild per query. Cost: seconds per
+   search on a large archive, and the threat model stops needing its first two controls.
+
+The engine stays as it is until that decision lands; the flag defaults to false, so nothing is
+exposed in the meantime.
+
 ## Still required before the feature is complete
 
-1. Encryption at rest for `VECTOR_ROOT`, decided with the vault work.
-2. A GUI surface: the route exists, the browser does not use it yet.
-3. Deletion and retention hooks that remove the index with the structure.
+1. The encryption decision above.
+2. Deletion and retention hooks that remove the index with the structure.
