@@ -27,6 +27,12 @@ git submodule update --init --recursive
 
 The official portal's documented receipt window is 30 days excluding the current day. The product does not promise recovery of older receipts and does not bypass authentication, CAPTCHA, rate limits or portal controls. BrowserOS Neo is an optional operator-assisted validation adapter, not a runtime dependency.
 
+## Architecture
+
+![Alloggiati Archive workspace architecture: an operator uses the local GUI or the CLI, both call the Laravel backend API, the backend dispatches jobs to the Python archive worker which retrieves receipts from the official Alloggiati Web SOAP service and writes the canonical filesystem archive, PostgreSQL holds metadata, jobs and audit, Redis holds sessions and realtime events, and an encrypted backup mirrors the archive plus a PostgreSQL dump; every module pins the master contracts](docs/archify/cron-alloggiati-web.svg)
+
+This master repository holds no runtime code: it owns the specification, the shared contracts and the tickets, while backend, worker, frontend, CLI and infra are submodules pinned per release. The runtime is a local Docker Compose stack bound to `127.0.0.1`, with PostgreSQL as the only durable metadata, job and audit store. SOAP retrieval is limited to the portal's 30-day window and never bypasses authentication, CAPTCHA or rate limits.
+
 ## Documentation
 
 - [MVP specification](docs/wayfinder/alloggiati-archive/spec.md)

@@ -3,3 +3,6 @@
 .worktrees/
 .codegraph/
 .atl/
+
+# Compose writes receipts and database state here by default
+/data/
