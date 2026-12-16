@@ -9,6 +9,8 @@ API errors use `application/problem+json` with a stable `code` and a request ide
 | `duplicate_job` | 202 | An idempotent request matched an existing job. |
 | `structure_not_found` | 404 | The local structure profile does not exist. |
 | `job_not_found` | 404 | The requested job does not exist. |
+| `unauthorized` | 401 | Operator authentication is required. |
+| `retry_not_allowed` | 409 | Only permanently failed jobs can be retried. |
 | `portal_authentication_failed` | 502 | The official service rejected authentication. |
 | `portal_transient_failure` | 503 | The official service failed transiently; bounded retry may occur. |
 | `portal_permanent_failure` | 502 | The official service returned a non-retryable failure. |

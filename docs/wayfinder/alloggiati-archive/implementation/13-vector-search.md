@@ -73,6 +73,7 @@ receipt dates.
 - The backend forwards to the worker's `/internal/v1/search` with the shared token; an index
   that was never built answers `404 index_unavailable`.
 - `VECTOR_ROOT` is a separate bind mount (`data/vectors`), never inside the canonical archive.
+- Deployment maps `VECTOR_PATH` to `/var/lib/alloggiati/vectors` (`VECTOR_ROOT` inside the worker). `VECTOR_PATH` must point to an encrypted volume; the application does not configure or verify host encryption. The vector root and per-structure directories are mode `0700`; index files are mode `0600`.
 
 Verified live on the Compose stack: flag off `404`, flag on with no opt-in `403`, opted in
 `200` with ranked chunks in 0.29 s, missing query `422`, unknown structure `404`, absent index
@@ -93,6 +94,10 @@ after restoring the defaults the same request answered `404 search_disabled` and
 returned to false.
 
 ## Decision still required: encryption at rest for `VECTOR_ROOT`
+
+The current operator instruction is to retain the index and protect its filesystem permissions,
+without changing the host's encryption configuration. Restrictive permissions do not encrypt
+the file; `VECTOR_PATH` must be on an encrypted volume before real receipt text is retained.
 
 Three options, cheapest first. The choice is the operator's because it changes the deployment.
 
