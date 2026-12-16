@@ -12,7 +12,8 @@
     "to": {"type": "string", "format": "date"},
     "contract_version": {"type": "string", "const": "0.1.0"},
     "resume_cursor": {"type": ["string", "null"], "maxLength": 200},
-    "last_error_code": {"type": ["string", "null"], "maxLength": 80}
+    "last_error_code": {"type": ["string", "null"], "maxLength": 80},
+    "retry_of_job_id": {"type": ["string", "null"], "format": "uuid"}
   },
   "additionalProperties": false
 }
