@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3cb30d80-0f74-4ddb-985a-205914556cee",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/root/.herdr/worktrees/cron-alloggiati-web/docs-archify-readme/.archify/architecture-cron-alloggiati-web-20261211-082356/candidate.json",
+  "output": "/root/.herdr/worktrees/cron-alloggiati-web/docs-archify-readme/.archify/architecture-cron-alloggiati-web-20261211-082356/cron-alloggiati-web.html",
+  "specification": {
+    "sha256": "a21b6cfd0a2080e05e21e480e0bd5c4ca6dfd5efaf4e93be11c2edc5b7431f4c",
+    "bytes": 7279
+  },
+  "artifact": {
+    "sha256": "b84bd63adf917c82c97a3640cdf49455d75f3a9bc1d8e9514cf0f47585734295",
+    "bytes": 969854
+  }
+}
